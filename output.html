@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List Uygulaması</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        .todo-list {
+            width: 300px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .todo-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .todo-list li {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        .todo-list li:last-child {
+            border-bottom: none;
+        }
+        .todo-list li.completed {
+            text-decoration: line-through;
+            color: #999;
+        }
+        .todo-list .remove {
+            float: right;
+            cursor: pointer;
+            color: #f00;
+        }
+        .todo-list .remove:hover {
+            color: #ff3333;
+        }
+        .todo-list .complete {
+            float: right;
+            cursor: pointer;
+            color: #0f0;
+            margin-right: 10px;
+        }
+        .todo-list .complete:hover {
+            color: #33ff33;
+        }
+        .todo-list input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+        }
+        .todo-list button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .todo-list button:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-list">
+        <h2>Todo List Uygulaması</h2>
+        <input type="text" id="todo-input" placeholder="Görev ekleyin...">
+        <button id="add-todo">Ekle</button>
+        <ul id="todo-list"></ul>
+    </div>
+
+    <script>
+        const todoInput = document.getElementById('todo-input');
+        const addTodoButton = document.getElementById('add-todo');
+        const todoList = document.getElementById('todo-list');
+
+        let todos = [];
+
+        addTodoButton.addEventListener('click', () => {
+            const todoText = todoInput.value.trim();
+            if (todoText !== '') {
+                const todo = {
+                    text: todoText,
+                    completed: false
+                };
+                todos.push(todo);
+                todoInput.value = '';
+                renderTodos();
+            }
+        });
+
+        function renderTodos() {
+            todoList.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.textContent = todo.text;
+                if (todo.completed) {
+                    li.classList.add('completed');
+                }
+                const completeButton = document.createElement('span');
+                completeButton.textContent = 'Tamamla';
+                completeButton.classList.add('complete');
+                completeButton.addEventListener('click', () => {
+                    todo.completed = !todo.completed;
+                    renderTodos();
+                });
+                const removeButton = document.createElement('span');
+                removeButton.textContent = 'Sil';
+                removeButton.classList.add('remove');
+                removeButton.addEventListener('click', () => {
+                    todos.splice(index, 1);
+                    renderTodos();
+                });
+                li.appendChild(completeButton);
+                li.appendChild(removeButton);
+                todoList.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
